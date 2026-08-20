@@ -1,0 +1,29 @@
+    public static List<Integer> getMax(List<String> operations) {
+        List<Integer> result = new ArrayList<>();
+        Stack<Integer> mainStack = new Stack<>();
+        Stack<Integer> maxStack = new Stack<>();
+        for (String op : operations) {
+            String[] tokens = op.split(" ");
+            int type = Integer.parseInt(tokens[0]);
+
+            if (type == 1) {
+                int x = Integer.parseInt(tokens[1]);
+                mainStack.push(x);
+                if (maxStack.isEmpty()) {
+                    maxStack.push(x);
+                } else {
+                    maxStack.push(Math.max(x, maxStack.peek()));
+                }
+            } else if (type == 2) {
+                if (!mainStack.isEmpty()) {
+                    mainStack.pop();
+                    maxStack.pop();
+                }
+            } else if (type == 3) {
+                if (!maxStack.isEmpty()) {
+                    result.add(maxStack.peek());
+                }
+            }
+        }
+        return result;
+    }
