@@ -1,0 +1,23 @@
+    public static List<Integer> solve(List<Integer> arr, List<Integer> queries) {
+        List<Integer> results = new ArrayList<>();
+        int n = arr.size();
+        for (int d : queries) {
+            Deque<Integer> deque = new LinkedList<>();
+            int minOfMaxes = Integer.MAX_VALUE;
+            for (int i = 0; i < n; i++) {
+                if (!deque.isEmpty() && deque.peekFirst() <= i - d) {
+                    deque.pollFirst();
+                }
+                while (!deque.isEmpty() && arr.get(deque.peekLast()) <= arr.get(i)) {
+                    deque.pollLast();
+                }
+                deque.addLast(i);
+                if (i >= d - 1) {
+                    int currentMax = arr.get(deque.peekFirst());
+                    minOfMaxes = Math.min(minOfMaxes, currentMax);
+                }
+            }
+            results.add(minOfMaxes);
+        }
+        return results;
+    }
