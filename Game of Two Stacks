@@ -1,0 +1,25 @@
+    public static int twoStacks(int maxSum, List<Integer> a, List<Integer> b) {
+            int i = 0; 
+            int j = 0; 
+            int currentSum = 0;
+            int maxCount = 0;
+            while (i < a.size() && currentSum + a.get(i) <= maxSum) {
+                currentSum += a.get(i);
+                i++;
+            }
+            maxCount = i;
+            while (j < b.size()) {
+                currentSum += b.get(j);
+                j++;
+                while (currentSum > maxSum && i > 0) {
+                    i--;
+                    currentSum -= a.get(i);
+                }
+                if (currentSum <= maxSum) {
+                    maxCount = Math.max(maxCount, i + j);
+                }else {
+                    break;
+                }
+            }
+            return maxCount;
+    }
