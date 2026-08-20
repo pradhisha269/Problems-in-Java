@@ -1,0 +1,26 @@
+    public static long largestRectangle(List<Integer> h) {
+     Stack<Integer> stack = new Stack<>();
+        long maxArea = 0;
+        int n = h.size();
+        int i = 0;
+        while (i < n) {
+            if (stack.isEmpty() || h.get(i) >= h.get(stack.peek())) {
+                stack.push(i);
+                i++;
+            } else {
+                int poppedIndex = stack.pop();
+                long height = h.get(poppedIndex);
+                long width = stack.isEmpty() ? i : i - stack.peek() - 1;                
+                maxArea = Math.max(maxArea, height * width);
+            }
+        }
+        while (!stack.isEmpty()) {
+            int poppedIndex = stack.pop();
+            long height = h.get(poppedIndex);
+            long width = stack.isEmpty() ? i : i - stack.peek() - 1;
+            
+            maxArea = Math.max(maxArea, height * width);
+        }
+
+        return maxArea;
+    }
